@@ -4,14 +4,8 @@ This project automates the build process for the **Xen Hypervisor** on the Raspb
 
 The Xen Hypervisor has been adapted for the Raspberry Pi 4, overcoming initial challenges such as non-standard interrupt controllers in earlier models. The Raspberry Pi 4's inclusion of a standard GIC-400 interrupt controller made native Xen support feasible. Community efforts addressed issues like low-memory allocation below 1GB for Dom0, virtual-to-physical address translations, and distinctions between physical and DMA addresses. These fixes are integrated into Xen 4.14+ and Linux 5.9+.
 
-This script is maintained by **Shivansh** and draws inspiration from community contributions, including [DornerWorks](https://dornerworks.com/), [mirage/xen-arm-builder](https://github.com/mirage/xen-arm-builder), [RPi-Distro/pi-gen](https://github.com/RPi-Distro/pi-gen), the Xen Project, Yocto Project (presentation by Christopher Clark), Stefano Stabellini (Xilinx), Julien Grall (Amazon), Roman Shaposhnik (Project EVE/Zededa), Corey Minyard (MontaVista), Stewart Hildebrand (DornerWorks), Bruce Ashfield (Xilinx), Bertrand Marquis (ARM), Tim Orling (Yocto Project/Intel), David Reyna (Wind River), and the broader Xen, Yocto, OpenEmbedded, OpenXT, and Raspberry Pi communities.
+This script draws inspiration from community contributions, including [DornerWorks](https://dornerworks.com/), [mirage/xen-arm-builder](https://github.com/mirage/xen-arm-builder), [RPi-Distro/pi-gen](https://github.com/RPi-Distro/pi-gen), the Xen Project, Yocto Project (presentation by Christopher Clark), Stefano Stabellini (Xilinx), Julien Grall (Amazon), Roman Shaposhnik (Project EVE/Zededa), Corey Minyard (MontaVista), Stewart Hildebrand (DornerWorks), Bruce Ashfield (Xilinx), Bertrand Marquis (ARM), Tim Orling (Yocto Project/Intel), David Reyna (Wind River), and the broader Xen, Yocto, OpenEmbedded, OpenXT, and Raspberry Pi communities.
 
-## Requirements
-
-- Ubuntu 22.04 or newer (host system)
-- Stable internet connection for downloading dependencies
-- Minimum **8 GB RAM** (16 GB recommended for smoother builds)
-- At least **15 GB free disk space**
 
 ## Usage
 
@@ -19,12 +13,6 @@ Execute the build script to compile Xen, the kernel, and package the root filesy
 
 ```bash
 ./rpixen.sh
-```
-
-Upon successful completion, the script will display:
-
-```
-=== BUILD SUCCEEDED ===
 ```
 
 This process leverages layers similar to Yocto for Xen support (meta-virtualization) and Raspberry Pi 4 compatibility (meta-raspberrypi), but tailored for Ubuntu. For Yocto-based builds, see the Alternative Builds section.
